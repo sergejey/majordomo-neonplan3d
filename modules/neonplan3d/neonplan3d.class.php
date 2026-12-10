@@ -159,6 +159,9 @@ class neonplan3d extends module
         $out['ROOMS_TOTAL'] = (int)$rooms_total;
 
         $out['SERVER_URL'] = ROOTHTML;
+
+        $bundle_file = DIR_TEMPLATES . $this->name . '/assets/neonplan3d.js';
+        $out['ASSETS_VERSION'] = file_exists($bundle_file) ? (string)filemtime($bundle_file) : (string)time();
     }
 
     function usual(&$out)
@@ -171,6 +174,8 @@ class neonplan3d extends module
 
         if ($ajax) {
             header('Content-Type: application/json; charset=utf-8');
+            header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+            header('Pragma: no-cache');
 
             if ($action == 'bootstrap') {
                 $bootstrap = $this->getBootstrapData();
@@ -209,8 +214,17 @@ class neonplan3d extends module
         }
 
         // Fullscreen view / module web page
+        if (!headers_sent()) {
+            header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+            header('Pragma: no-cache');
+        }
         $out['STANDALONE'] = 1;
         $out['ROOTHTML'] = ROOTHTML;
+
+        $bundle_file = DIR_TEMPLATES . $this->name . '/assets/neonplan3d.js';
+        $adapter_file = DIR_TEMPLATES . $this->name . '/adapter.js';
+        $out['ASSETS_VERSION'] = file_exists($bundle_file) ? (string)filemtime($bundle_file) : (string)time();
+        $out['ADAPTER_VERSION'] = file_exists($adapter_file) ? (string)filemtime($adapter_file) : (string)time();
     }
 
     function loadPlansList()
@@ -518,6 +532,22 @@ class neonplan3d extends module
 
             case 'neonplan3d/diagnostics/get':
                 return ['enabled' => false];
+
+            case 'neonplan3d/previews/get':
+                return ['base' => '', 'packs' => [], 'items' => []];
+
+            case 'neonplan3d/license/trial_start':
+                return [
+                    'instance' => 'majordomo_standalone',
+                    'active' => true,
+                    'key_hint' => 'MJD-PRO',
+                    'licensee' => 'MajorDoMo',
+                    'checked_at' => time(),
+                    'error' => null,
+                    'shop_url' => 'https://mastershort.de/neonplan3d/',
+                    'packs' => [],
+                    'offers' => []
+                ];
 
             default:
                 return null;

@@ -20,7 +20,7 @@ export class MajorDoMoHassAdapter {
 
     // 1. Fetch initial bootstrap payload from MajorDoMo module
     const bootstrapUrl = `${this.baseUrl}/module/neonplan3d.html?ajax=1&action=bootstrap`;
-    const resp = await fetch(bootstrapUrl);
+    const resp = await fetch(bootstrapUrl, { cache: 'no-store' });
     if (!resp.ok) {
       throw new Error(`Failed to bootstrap MajorDoMo NeonPlan 3D: HTTP ${resp.status}`);
     }
@@ -80,6 +80,7 @@ export class MajorDoMoHassAdapter {
     const wsUrl = `${this.baseUrl}/module/neonplan3d.html?ajax=1&action=ws_bridge`;
     const res = await fetch(wsUrl, {
       method: 'POST',
+      cache: 'no-store',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(msg)
     });
@@ -159,6 +160,7 @@ export class MajorDoMoHassAdapter {
     const srvUrl = `${this.baseUrl}/module/neonplan3d.html?ajax=1&action=call_service`;
     return fetch(srvUrl, {
       method: 'POST',
+      cache: 'no-store',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ domain, service, data })
     });
@@ -170,7 +172,7 @@ export class MajorDoMoHassAdapter {
     // Fast state polling every 2.5 seconds
     this.pollInterval = setInterval(async () => {
       try {
-        const res = await fetch(`${this.baseUrl}/module/neonplan3d.html?ajax=1&action=states`);
+        const res = await fetch(`${this.baseUrl}/module/neonplan3d.html?ajax=1&action=states`, { cache: 'no-store' });
         if (!res.ok) return;
         const json = await res.json();
         if (json.states) {
