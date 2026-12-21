@@ -416,6 +416,33 @@ class neonplan3d extends module
                 $new_rev = $this->saveBuilding($plan_id, $building);
                 return ['revision' => $new_rev];
 
+            case 'neonplan3d/building/save_part':
+                $plan_id = $msg['plan'] ?? 'main';
+                $upload_id = preg_replace('/[^a-zA-Z0-9_\-]/', '', $msg['upload'] ?? '');
+                $index = (int)($msg['index'] ?? 0);
+                $total = (int)($msg['total'] ?? 1);
+                $chunk = (string)($msg['chunk'] ?? '');
+                if (!$upload_id || $total < 1 || $index < 0 || $index >= $total) {
+                    return ['error' => 'upload_out_of_order'];
+                }
+                $part_file = $this->storage_dir . 'buildings/_upload_' . $upload_id . '.tmp';
+                if ($index === 0) {
+                    file_put_contents($part_file, $chunk);
+                } else {
+                    file_put_contents($part_file, $chunk, FILE_APPEND);
+                }
+                if ($index + 1 < $total) {
+                    return ['received' => $index + 1];
+                }
+                $full_json = file_exists($part_file) ? file_get_contents($part_file) : '';
+                @unlink($part_file);
+                $building = json_decode($full_json, true);
+                if (!is_array($building)) {
+                    return ['error' => 'invalid_format'];
+                }
+                $new_rev = $this->saveBuilding($plan_id, $building);
+                return ['revision' => $new_rev];
+
             case 'neonplan3d/image/get':
                 $img_id = preg_replace('/[^a-zA-Z0-9_\-\.]/', '', $msg['image_id'] ?? ($msg['id'] ?? ''));
                 $file = $this->storage_dir . 'images/' . $img_id;

@@ -90,7 +90,7 @@ export class MajorDoMoHassAdapter {
     const data = await res.json();
 
     // Trigger local listeners for building / plan changes
-    if (msg.type === 'neonplan3d/building/save') {
+    if (msg.type === 'neonplan3d/building/save' || (msg.type === 'neonplan3d/building/save_part' && data?.revision !== undefined)) {
       const plan = msg.plan || 'main';
       const rev = data.revision;
       for (const [cb, m] of this.listeners) {
