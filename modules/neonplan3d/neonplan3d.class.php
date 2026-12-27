@@ -64,7 +64,7 @@ class neonplan3d extends module
                 'plans' => [
                     [
                         'id' => 'main',
-                        'name' => 'Дом',
+                        'name' => defined('LANG_NEONPLAN3D_DEFAULT_HOUSE') ? LANG_NEONPLAN3D_DEFAULT_HOUSE : 'House',
                         'icon' => null,
                         'site' => null,
                         'created' => time(),
@@ -92,7 +92,7 @@ class neonplan3d extends module
                 'floors' => [
                     [
                         'id' => 'floor_eg',
-                        'name' => '1 этаж',
+                        'name' => defined('LANG_NEONPLAN3D_DEFAULT_FLOOR') ? LANG_NEONPLAN3D_DEFAULT_FLOOR : 'Floor 1',
                         'elevation' => 0,
                         'height' => 2.7,
                         'cut_height' => 1.2,
@@ -238,7 +238,7 @@ class neonplan3d extends module
             'plans' => [
                 [
                     'id' => 'main',
-                    'name' => 'Дом',
+                    'name' => defined('LANG_NEONPLAN3D_DEFAULT_HOUSE') ? LANG_NEONPLAN3D_DEFAULT_HOUSE : 'House',
                     'icon' => null,
                     'site' => null,
                     'created' => time(),
@@ -320,7 +320,7 @@ class neonplan3d extends module
             case 'neonplan3d/plans/create':
                 $plans = $this->loadPlansList();
                 $id = 'p' . substr(md5(uniqid('', true)), 0, 8);
-                $name = $msg['name'] ?? 'Новый план';
+                $name = $msg['name'] ?? (defined('LANG_NEONPLAN3D_NEW_PLAN') ? LANG_NEONPLAN3D_NEW_PLAN : 'New plan');
                 $building = $msg['building'] ?? $this->loadBuilding($msg['copy_of'] ?? 'main');
                 $new_entry = [
                     'id' => $id,
@@ -629,7 +629,7 @@ class neonplan3d extends module
 
             switch ($type) {
                 case 'relay':
-                    $domain = preg_match('/свет|light|лампа|люстра|бра|подсветка/ui', $title) ? 'light' : 'switch';
+                    $domain = preg_match('/свет|світ|light|лампа|люстра|бра|подсветка|підсвітка|світильник|освітлення/ui', $title) ? 'light' : 'switch';
                     $status = (int)gg($obj . '.status');
                     $state_val = $status ? 'on' : 'off';
                     break;
@@ -673,7 +673,7 @@ class neonplan3d extends module
                     // In MajorDoMo: status = 1 means closed, status = 0 means open
                     // In Home Assistant binary_sensor (door/window): 'off' is closed, 'on' is open
                     $state_val = ($status === 1) ? 'off' : 'on';
-                    $attrs['device_class'] = preg_match('/окн|window/ui', $title) ? 'window' : 'door';
+                    $attrs['device_class'] = preg_match('/окн|вікн|window/ui', $title) ? 'window' : 'door';
                     break;
 
                 case 'openable':
@@ -689,7 +689,7 @@ class neonplan3d extends module
                     } else {
                         $attrs['current_position'] = $is_closed ? 0 : 100;
                     }
-                    $attrs['device_class'] = preg_match('/окн|window/ui', $title) ? 'window' : (preg_match('/штор|curtain|blind/ui', $title) ? 'curtain' : 'door');
+                    $attrs['device_class'] = preg_match('/окн|вікн|window/ui', $title) ? 'window' : (preg_match('/штор|curtain|blind|жалюзі|ролет|рольстав/ui', $title) ? 'curtain' : 'door');
                     break;
 
                 case 'leak':
@@ -896,8 +896,13 @@ class neonplan3d extends module
         $lat = defined('SETTINGS_SITE_LATITUDE') ? (float)SETTINGS_SITE_LATITUDE : 55.75;
         $lon = defined('SETTINGS_SITE_LONGITUDE') ? (float)SETTINGS_SITE_LONGITUDE : 37.61;
 
+        $language = defined('SETTINGS_SITE_LANGUAGE') ? strtolower((string)SETTINGS_SITE_LANGUAGE) : 'en';
+        if ($language == 'ua') {
+            $language = 'uk';
+        }
+
         return [
-            'language' => defined('SETTINGS_SITE_LANGUAGE') && SETTINGS_SITE_LANGUAGE == 'ru' ? 'ru' : 'en',
+            'language' => $language,
             'areas' => $areas,
             'entities' => $devs['entities'],
             'devices' => $devs['devices'] ?? [],

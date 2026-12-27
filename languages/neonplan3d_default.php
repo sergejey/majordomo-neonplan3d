@@ -16,9 +16,13 @@ $dictionary = array(
     'NEONPLAN3D_EMBED_SCENES' => 'To embed in MajorDoMo Scenes or Layouts, use an iframe with URL:',
     'NEONPLAN3D_CONNECTED_DEVICES' => 'Connected Simple Devices',
     'NEONPLAN3D_CONNECTED_ROOMS' => 'Mapped Rooms / Locations',
-    'NEONPLAN3D_DOCUMENTATION' => 'Manual and Documentation'
+    'NEONPLAN3D_DOCUMENTATION' => 'Manual and Documentation',
+    'NEONPLAN3D_DEFAULT_HOUSE' => 'House',
+    'NEONPLAN3D_DEFAULT_FLOOR' => 'Floor 1',
+    'NEONPLAN3D_NEW_PLAN' => 'New plan',
+    'NEONPLAN3D_LOADING' => 'Loading 3D plan NeonPlan...',
+    'NEONPLAN3D_LOAD_ERROR' => 'Failed to load NeonPlan 3D',
 );
-
 foreach ($dictionary as $k => $v) {
     if (!defined('LANG_' . $k)) {
         define('LANG_' . $k, $v);
