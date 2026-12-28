@@ -6,6 +6,23 @@
  * inside MajorDoMo without any modifications to the core 3D bundles.
  */
 
+function uiErrorText(kind, status) {
+  const lang = (document.documentElement.lang || '').toLowerCase();
+  if (lang.startsWith('ru')) {
+    return kind === 'bootstrap'
+      ? `Не удалось загрузить NeonPlan 3D из MajorDoMo: HTTP ${status}`
+      : `Ошибка соединения с мостом WebSocket: HTTP ${status}`;
+  }
+  if (lang.startsWith('uk') || lang.startsWith('ua')) {
+    return kind === 'bootstrap'
+      ? `Не вдалося завантажити NeonPlan 3D із MajorDoMo: HTTP ${status}`
+      : `Помилка з'єднання з мостом WebSocket: HTTP ${status}`;
+  }
+  return kind === 'bootstrap'
+    ? `Failed to bootstrap MajorDoMo NeonPlan 3D: HTTP ${status}`
+    : `WebSocket bridge error: HTTP ${status}`;
+}
+
 export class MajorDoMoHassAdapter {
   constructor(baseUrl = '') {
     this.baseUrl = baseUrl.replace(/\/$/, '');
@@ -22,7 +39,7 @@ export class MajorDoMoHassAdapter {
     const bootstrapUrl = `${this.baseUrl}/module/neonplan3d.html?ajax=1&action=bootstrap`;
     const resp = await fetch(bootstrapUrl, { cache: 'no-store' });
     if (!resp.ok) {
-      throw new Error(`Failed to bootstrap MajorDoMo NeonPlan 3D: HTTP ${resp.status}`);
+      throw new Error(uiErrorText('bootstrap', resp.status));
     }
     const data = await resp.json();
 
@@ -85,7 +102,7 @@ export class MajorDoMoHassAdapter {
       body: JSON.stringify(msg)
     });
     if (!res.ok) {
-      throw new Error(`WebSocket bridge error: HTTP ${res.status}`);
+      throw new Error(uiErrorText('websocket', res.status));
     }
     const data = await res.json();
 

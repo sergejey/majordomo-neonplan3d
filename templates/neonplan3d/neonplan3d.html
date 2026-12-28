@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="<#SETTINGS_SITE_LANGUAGE#>">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
@@ -51,7 +51,7 @@
 <body>
   <div id="loading">
     <div class="spinner"></div>
-    <div>Загрузка 3D-плана NeonPlan...</div>
+    <div><#LANG_NEONPLAN3D_LOADING#></div>
   </div>
 
   <neonplan3d-panel id="panel"></neonplan3d-panel>
@@ -75,7 +75,7 @@
         console.error("NeonPlan 3D Initialization Error:", err);
         loadingEl.innerHTML = `
           <div style="color: #ff5252; text-align: center; padding: 20px;">
-            <h3>Ошибка загрузки NeonPlan 3D</h3>
+            <h3><#LANG_NEONPLAN3D_LOAD_ERROR#></h3>
             <p>${err.message}</p>
           </div>
         `;

@@ -16,9 +16,13 @@ $dictionary = array(
     'NEONPLAN3D_EMBED_SCENES' => 'Для встраивания в Сцены или Меню MajorDoMo используйте iframe с адресом:',
     'NEONPLAN3D_CONNECTED_DEVICES' => 'Подключенные устройства (Simple Devices)',
     'NEONPLAN3D_CONNECTED_ROOMS' => 'Синхронизированные комнаты (Locations)',
-    'NEONPLAN3D_DOCUMENTATION' => 'Инструкция и документация'
+    'NEONPLAN3D_DOCUMENTATION' => 'Инструкция и документация',
+    'NEONPLAN3D_DEFAULT_HOUSE' => 'Дом',
+    'NEONPLAN3D_DEFAULT_FLOOR' => '1 этаж',
+    'NEONPLAN3D_NEW_PLAN' => 'Новый план',
+    'NEONPLAN3D_LOADING' => 'Загрузка 3D-плана NeonPlan...',
+    'NEONPLAN3D_LOAD_ERROR' => 'Ошибка загрузки NeonPlan 3D',
 );
-
 foreach ($dictionary as $k => $v) {
     if (!defined('LANG_' . $k)) {
         define('LANG_' . $k, $v);
